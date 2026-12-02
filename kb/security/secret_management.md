@@ -171,6 +171,14 @@ needs the same join and unseal procedure to be healthy.
 Login into the vault server by running: `bao login` into one of the pods like
 `openbao-0`. You will have to authenticate using the root token.
 
+## Installing OpenBao agent
+It can be installed on RedHat based distributions using:
+`dnf install -y epel-release && dnf install -y openbao` . Then define the
+[openbao-agent](
+https://github.com/paul-grozav/gtp_library/blob/main/security/openbao/client/openbao-agent.service)
+systemd unit file. Then do a daemon-reload, enable and start the service. Ensure
+Your role_id and secret_id and the openbao-agent.hcl config file are only
+readable by the openbao user and no one else.
 
 See also:
 - Introduction: [https://www.youtube.com/watch?v=ae72pKpXe-s](https://www.youtube.com/watch?v=ae72pKpXe-s)
