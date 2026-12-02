@@ -177,8 +177,11 @@ It can be installed on RedHat based distributions using:
 [openbao-agent](
 https://github.com/paul-grozav/gtp_library/blob/main/security/openbao/client/openbao-agent.service)
 systemd unit file. Then do a daemon-reload, enable and start the service. Ensure
-Your role_id and secret_id and the openbao-agent.hcl config file are only
-readable by the openbao user and no one else.
+Your role_id and secret_id and the openbao-agent config.hcl config file are only
+readable by the openbao user and no one else. Ideally template files should be
+rendered in the user's home folder, which prevents other users from entering it
+(`chmod o-x /home/user1`). Then, in that home folder, the agent can generate the
+file with permissions `0004`.
 
 See also:
 - Introduction: [https://www.youtube.com/watch?v=ae72pKpXe-s](https://www.youtube.com/watch?v=ae72pKpXe-s)
